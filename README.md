@@ -5,6 +5,7 @@ A small open model (Qwen2.5-1.5B) fine-tuned with QLoRA for support-ticket triag
 Status: in progress.
 
 ## Urgency labeling rules
-1. high: money or access is blocked right now, or the user says it is urgent.
-2. medium: something is broken or late, the user is waiting, no immediate loss.
-3. low: questions, information requests, small changes.
+1. high: money or access is blocked right now, or the customer says it is urgent or needs it today.
+2. medium: something is broken or late and the customer is waiting, but there is no immediate loss and the customer does not say it is urgent.
+3. low: a question, an information request, a small change, or the customer clearly says there is no rush.
+Category "other" (general questions, feedback, spam) is always low.
