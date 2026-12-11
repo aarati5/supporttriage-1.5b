@@ -9,3 +9,10 @@ Status: in progress.
 2. medium: something is broken or late and the customer is waiting, but there is no immediate loss and the customer does not say it is urgent.
 3. low: a question, an information request, a small change, or the customer clearly says there is no rush.
 Category "other" (general questions, feedback, spam) is always low.
+
+
+## Data
+- Synthetic tickets generated with Gemini across category x urgency x writing style (plain, Hinglish, short with typos, rambling, angry), 900 in total.
+- Labels were then checked by a second, blind LLM pass that used the same written rules. Only tickets where both passes agreed were kept: 557 of 900 (train 473, validation 84).
+- Agreement was highest for urgency "high" (about 90%) and lowest for "medium" (about 40-60%), so the low/medium boundary is fuzzy even for an LLM.
+- Filtering keeps prototypical tickets, so the real test is a separate set of tickets I write by hand.
