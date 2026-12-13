@@ -2,7 +2,10 @@
 
 A small open model (Qwen2.5-1.5B-Instruct) fine-tuned with QLoRA to triage customer-support tickets: it returns the category and the urgency as JSON. I compare it with the same base model and with Gemini, both prompted with the full labeling rules, using the evaluation approach from my [PromptCI](https://github.com/aarati5/promptci) project.
 
-Status: v1 trained and evaluated. Hugging Face link coming soon.
+Status: v1 trained and evaluated.
+
+- Model (LoRA adapter): https://huggingface.co/Aaratitd/supporttriage-1.5b-lora
+- Live demo: https://huggingface.co/spaces/Aaratitd/supporttriage-1.5b-demo
 
 ## Results
 Test set: 60 tickets that I wrote by hand (5 categories; urgency high 19 / medium 18 / low 23). Each model ran once on this set with greedy decoding.
