@@ -70,4 +70,7 @@ python gen_data.py && python gen_data2.py && python verify_data.py && python cle
 python baseline_gemini.py
 python report.py
 ```
-Training and the Qwen evaluation ran in Google Colab. Those scripts are not in this repo yet.
+Training and the Qwen evaluation ran on a free Colab T4 GPU:
+python train_qlora.py
+python eval_finetuned.py --mode finetuned --name finetuned_check
+python eval_finetuned.py --mode base --name base_check
