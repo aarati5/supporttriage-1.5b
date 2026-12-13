@@ -5,7 +5,6 @@ A small open model (Qwen2.5-1.5B-Instruct) fine-tuned with QLoRA to triage custo
 Status: v1 trained and evaluated.
 
 - Model (LoRA adapter): https://huggingface.co/Aaratitd/supporttriage-1.5b-lora
-- Live demo: https://huggingface.co/spaces/Aaratitd/supporttriage-1.5b-demo
 
 ## Results
 Test set: 60 tickets that I wrote by hand (5 categories; urgency high 19 / medium 18 / low 23). Each model ran once on this set with greedy decoding.
@@ -77,3 +76,17 @@ Training and the Qwen evaluation ran on a free Colab T4 GPU:
 python train_qlora.py
 python eval_finetuned.py --mode finetuned --name finetuned_check
 python eval_finetuned.py --mode base --name base_check
+
+## Try it
+The adapter is on Hugging Face: https://huggingface.co/Aaratitd/supporttriage-1.5b-lora
+
+To chat with it in a free Colab GPU notebook (Runtime → Change runtime type → T4 GPU), run these cells:
+
+    !git clone https://github.com/aarati5/supporttriage-1.5b.git
+    %cd supporttriage-1.5b
+    !pip -q install -U transformers peft bitsandbytes accelerate
+    !python demo_gradio.py
+
+It prints a temporary public link that opens a small web page where you paste a ticket.
+
+There is no hosted live demo, because free Gradio hosting on Hugging Face now needs a paid plan.
